@@ -147,16 +147,25 @@ class Board:
         self.swap()
 
     def show_clock(self, now, warning=False):
-        """Shown when there are no departures: a big clock and a small note."""
-        self.canvas.Clear()
-        time_text = now.strftime("%H:%M")
-        x = (self.width - self.text_width(self.large_font, time_text)) // 2
-        graphics.DrawText(self.canvas, self.large_font, x, self.large_font.baseline,
-                          self.text_color, time_text)
+        """Shown when there are no departures: a big clock.
 
-        note = "Inga tåg"
-        x = (self.width - self.ink_width(self.font, note)) // 2
-        graphics.DrawText(self.canvas, self.font, x, 28, self.text_color, note)
+        With internet it also says "Inga tåg". Without internet we don't know
+        if trains are running, so only the clock is shown, in the middle.
+        """
+        self.canvas.Clear()
+        font = self.large_font
+        time_text = now.strftime("%H:%M")
+        x = (self.width - self.text_width(font, time_text)) // 2
+        if warning:
+            y = (config.PANEL_HEIGHT - font.height) // 2 + font.baseline  # centered
+        else:
+            y = font.baseline  # at the top, with the note below
+        graphics.DrawText(self.canvas, font, x, y, self.text_color, time_text)
+
+        if not warning:
+            note = "Inga tåg"
+            x = (self.width - self.ink_width(self.font, note)) // 2
+            graphics.DrawText(self.canvas, self.font, x, 28, self.text_color, note)
         if warning:
             self.draw_warning()
         self.swap()
