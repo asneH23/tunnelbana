@@ -55,7 +55,7 @@ and restart the service (`sudo systemctl restart sl-skylt`).
 - If the API can't be reached, the last known departures stay on screen and a tiny
   red mark appears in the bottom-right corner. The program never crashes on errors.
 - Night mode: the screen turns off (or dims) between configurable times
-- A clock is shown when there are no departures
+- Only a clock is shown when there are no departures
 - An optional morning message, e.g. "Godmorgon! / Ha en fin dag ♥"
 - Runs in an emulator on a Mac/PC, so you can develop without the hardware
 
