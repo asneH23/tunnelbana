@@ -152,7 +152,7 @@ class Board:
         font = self.large_font
         time_text = now.strftime("%H:%M")
         x = (self.width - self.text_width(font, time_text)) // 2
-        y = (config.PANEL_HEIGHT - font.height) // 2 + font.baseline
+        y = (config.PANEL_HEIGHT - font.height) // 2 + font.baseline - config.CLOCK_RAISE
         graphics.DrawText(self.canvas, font, x, y, self.text_color, time_text)
         if warning:
             self.draw_warning()

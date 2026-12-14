@@ -47,6 +47,7 @@ MODE2_ROWS = 3
 FONT_MODE1 = "fonts/sl-large.bdf"  # capitals 10 px tall
 FONT_MODE2 = "fonts/sl-small.bdf"  # capitals 7 px tall
 FONT_CLOCK = "fonts/9x18B.bdf"     # big clock shown when there are no departures
+CLOCK_RAISE = 3                    # move the clock up this many pixels (0 = centered)
 
 # Colors as (red, green, blue), 0-255.
 TEXT_COLOR = (255, 150, 0)    # orange-yellow, like SL platform signs
